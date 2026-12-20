@@ -1,0 +1,374 @@
+{
+ "performance": {
+  "ACCESSCORP": {
+   "1M": -16.4,
+   "1Y": 12.6,
+   "3M": -22,
+   "3Y": -1.73,
+   "3Y_label": "3Y",
+   "6M": 0.44,
+   "YTD": 8.33,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "AIRTELAFRI": {
+   "1M": 0,
+   "1Y": 176,
+   "3M": -0.66,
+   "3Y": 231.65,
+   "3Y_label": "3Y",
+   "6M": 57.9,
+   "YTD": 176,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "ARADEL": {
+   "1M": -10.5,
+   "1Y": 53.5,
+   "3M": -32.7,
+   "6M": -40.4,
+   "YTD": 55.8,
+   "note": "Listed on the NGX in October 2024 - no 3-year history yet",
+   "source": "afx.kwayisi.org"
+  },
+  "BERGER": {
+   "1M": -0.34,
+   "1Y": 311,
+   "3M": -0.34,
+   "3Y": 1031.54,
+   "3Y_label": "3Y",
+   "6M": -0.34,
+   "YTD": 206,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "BETAGLAS": {
+   "1M": 0,
+   "1Y": 38.2,
+   "3M": 10,
+   "3Y": 761.11,
+   "3Y_label": "3Y",
+   "6M": -9.12,
+   "YTD": 38.2,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "BUACEMENT": {
+   "1M": -6.04,
+   "1Y": 72.8,
+   "3M": -5.72,
+   "3Y": 188.66,
+   "3Y_label": "3Y",
+   "6M": -25.9,
+   "YTD": 56.9,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "BUAFOODS": {
+   "1M": 0,
+   "1Y": 9.83,
+   "3M": 0,
+   "3Y": 293.28,
+   "3Y_label": "3Y",
+   "6M": -19,
+   "YTD": -4.79,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "CONOIL": {
+   "1M": -0.95,
+   "1Y": 11.1,
+   "3M": -0.95,
+   "3Y": 147.91,
+   "3Y_label": "3Y",
+   "6M": -0.95,
+   "YTD": 11.1,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "CWG": {
+   "1M": -4.01,
+   "1Y": -3.23,
+   "3M": -0.55,
+   "3Y": 116.27,
+   "3Y_label": "3Y",
+   "6M": -13.1,
+   "YTD": -0.28,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "DANGCEM": {
+   "1M": -10,
+   "1Y": 93.6,
+   "3M": 13.4,
+   "3Y": 272.21,
+   "3Y_label": "3Y",
+   "6M": 11.3,
+   "YTD": 95.5,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "DANGREF": {
+   "1M": -15.7,
+   "YTD": -15.7,
+   "note": "Listed in 2026; changes are since listing",
+   "source": "afx.kwayisi.org"
+  },
+  "DANGSUGAR": {
+   "1M": -2.86,
+   "1Y": 18.3,
+   "3M": -4.96,
+   "3Y": 19.3,
+   "3Y_label": "3Y",
+   "6M": -7.98,
+   "YTD": 13.3,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "ETERNA": {
+   "1M": -2.22,
+   "1Y": 10.2,
+   "3M": 2.03,
+   "3Y": 154.15,
+   "3Y_label": "3Y",
+   "6M": 14.3,
+   "YTD": 23.5,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "ETRANZACT": {
+   "note": "Price-change data unavailable at the last update",
+   "source": ""
+  },
+  "FCMB": {
+   "1M": 13.2,
+   "1Y": 12.7,
+   "3M": 8.3,
+   "3Y": 67.57,
+   "3Y_label": "3Y",
+   "6M": 13.8,
+   "YTD": 2.9,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "FIDELITYBK": {
+   "1M": -17.4,
+   "1Y": 0.26,
+   "3M": -4.04,
+   "3Y": 75.12,
+   "3Y_label": "3Y",
+   "6M": 5.56,
+   "YTD": 0,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "FIRSTHOLDCO": {
+   "1M": -7.25,
+   "1Y": 219,
+   "3M": -31.7,
+   "3Y": 329.3,
+   "3Y_label": "3Y",
+   "6M": 83.8,
+   "YTD": 111,
+   "note": "Traded as FBNH in 2023",
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "GEREGU": {
+   "1M": 0,
+   "1Y": -27.7,
+   "3M": 0,
+   "3Y": 106.94,
+   "3Y_label": "3Y",
+   "6M": -19,
+   "YTD": -27.7,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "GTCO": {
+   "1M": -6.03,
+   "1Y": 20,
+   "3M": -16.2,
+   "3Y": 169.14,
+   "3Y_label": "3Y",
+   "6M": -14.2,
+   "YTD": 20.2,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "GUINNESS": {
+   "1M": 0,
+   "1Y": 110,
+   "3M": 8.11,
+   "3Y": 530.3,
+   "3Y_label": "3Y",
+   "6M": 13.8,
+   "YTD": 18.9,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "HBMNG": {
+   "1M": -4.26,
+   "1Y": 133,
+   "3M": -5.71,
+   "6M": 3.3,
+   "YTD": 142,
+   "note": "No 3-year figure: renamed from Lafarge Africa (WAPCO) and the old price is not comparable",
+   "source": "afx.kwayisi.org"
+  },
+  "INTBREW": {
+   "1M": -1.09,
+   "1Y": -20.2,
+   "3M": -16.9,
+   "3Y": 89.58,
+   "3Y_label": "3Y",
+   "6M": -16.5,
+   "YTD": -35,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "MTNN": {
+   "1M": -11.6,
+   "1Y": 49.3,
+   "3M": -16.9,
+   "3Y": 180.27,
+   "3Y_label": "3Y",
+   "6M": -10.9,
+   "YTD": 44.8,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "NASCON": {
+   "1M": -5.39,
+   "1Y": 58.3,
+   "3M": -1.25,
+   "3Y": 193.95,
+   "3Y_label": "3Y",
+   "6M": -28,
+   "YTD": 47,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "NB": {
+   "1M": 0,
+   "1Y": -6.67,
+   "3M": -8.97,
+   "3Y": 94.44,
+   "3Y_label": "3Y",
+   "6M": -11.4,
+   "YTD": -7.04,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "NESTLE": {
+   "1M": 0,
+   "1Y": 48.9,
+   "3M": -8.62,
+   "3Y": 140.91,
+   "3Y_label": "3Y",
+   "6M": -15.2,
+   "YTD": 35.3,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "NGXGROUP": {
+   "1M": -8,
+   "1Y": 160,
+   "3M": -10.5,
+   "3Y": 813.45,
+   "3Y_label": "3Y",
+   "6M": 34.2,
+   "YTD": 130,
+   "note": "3-year change adjusted for the 1-for-3 bonus issue in 2026",
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "OANDO": {
+   "1M": 32.2,
+   "1Y": 21,
+   "3M": 40,
+   "3Y": 353.33,
+   "3Y_label": "3Y",
+   "6M": 3.48,
+   "YTD": 18.4,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "OKOMUOIL": {
+   "1M": -10,
+   "1Y": -1.41,
+   "3M": -27.8,
+   "3Y": 293.62,
+   "3Y_label": "3Y",
+   "6M": -27.8,
+   "YTD": -6.54,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "PRESCO": {
+   "1M": 0,
+   "1Y": 14.3,
+   "3M": -19,
+   "3Y": 758.45,
+   "3Y_label": "3Y",
+   "6M": -28,
+   "YTD": 14.3,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "SEPLAT": {
+   "1M": -1.99,
+   "1Y": 174,
+   "3M": 6.78,
+   "3Y": 589.12,
+   "3Y_label": "3Y",
+   "6M": 40.1,
+   "YTD": 174,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "STANBIC": {
+   "1M": -3.64,
+   "1Y": 51.4,
+   "3M": 3.92,
+   "3Y": 128.28,
+   "3Y_label": "3Y",
+   "6M": -2.45,
+   "YTD": 59,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "TOTAL": {
+   "1M": 0,
+   "1Y": -19,
+   "3M": -10,
+   "3Y": 34.65,
+   "3Y_label": "3Y",
+   "6M": -19,
+   "YTD": -19,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "TRANSPOWER": {
+   "1M": 0,
+   "1Y": -24.4,
+   "3M": 30.3,
+   "6M": -5.5,
+   "YTD": -24.4,
+   "note": "Listed on the NGX in March 2024 - no 3-year history yet",
+   "source": "afx.kwayisi.org"
+  },
+  "UBA": {
+   "1M": -5,
+   "1Y": -5,
+   "3M": -14.7,
+   "3Y": 48.15,
+   "3Y_label": "3Y",
+   "6M": -5.24,
+   "YTD": -8.76,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "UNILEVER": {
+   "1M": -1.07,
+   "1Y": 54.2,
+   "3M": 0.95,
+   "3Y": 650.0,
+   "3Y_label": "3Y",
+   "6M": -20.7,
+   "YTD": 54.2,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "WEMABANK": {
+   "1M": 3.03,
+   "1Y": 83.3,
+   "3M": 6.25,
+   "3Y": 507.14,
+   "3Y_label": "3Y",
+   "6M": 13.3,
+   "YTD": 66.7,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  },
+  "ZENITHBANK": {
+   "1M": -8.85,
+   "1Y": 59.8,
+   "3M": -19.8,
+   "3Y": 166.49,
+   "3Y_label": "3Y",
+   "6M": -12.6,
+   "YTD": 66.7,
+   "source": "afx.kwayisi.org, NGX 29 Dec 2023 close"
+  }
+ },
+ "updated": "2026-12-20"
+}
