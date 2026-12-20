@@ -60,6 +60,9 @@ def main():
     watch = load_watchlist()
     prices, source, trade_date = fetch_prices(prefer_live="--eod" not in sys.argv)
     print(f"Prices from {source} for {trade_date}: {len(prices)} stocks")
+    if not prices:
+        print("No price source could be reached - skipping the drop check this time.")
+        return
 
     state = load_state()
     today = state.setdefault(trade_date, {})

@@ -53,7 +53,7 @@ def parse_kwayisi_perf(html):
 
 
 def fetch_kwayisi_perf(ticker):
-    r = requests.get(f"https://afx.kwayisi.org/ngx/{ticker.lower()}.html", headers=UA, timeout=30)
+    r = requests.get(f"https://afx.kwayisi.org/ngx/{ticker.lower()}.html", headers=UA, timeout=15)
     r.raise_for_status()
     return parse_kwayisi_perf(r.text)
 
@@ -166,11 +166,13 @@ def build_performance(watch, prices, use_network=True, log=print):
     anchors = load_anchors()
     import config  # local import so this module works without config in tests
     out = {}
+    kwayisi_ok = True  # stop trying a site after its first connection failure
+    itick_ok = True
     for i, w in enumerate(watch):
         t = w["ticker"]
         price = (prices.get(t) or {}).get("price")
         perf, sources = {}, []
-        if use_network and token:
+        if use_network and token and itick_ok:
             try:
                 if i:
                     time.sleep(config.ITICK_SECONDS_BETWEEN_CALLS)
@@ -178,12 +180,15 @@ def build_performance(watch, prices, use_network=True, log=print):
                 if p:
                     perf.update(p)
                     sources.append("iTick")
+            except requests.exceptions.ConnectionError as e:
+                log(f"iTick unreachable ({e}); skipping it for this run")
+                itick_ok = False
             except Exception as e:  # noqa: BLE001
                 log(f"iTick failed for {t}: {e}")
         if t in hist:
             for k, v in perf_from_bars(hist[t], price).items():
                 perf.setdefault(k, v)
-        if use_network and any(k not in perf for k in ("1M", "3M", "6M", "1Y")):
+        if use_network and kwayisi_ok and any(k not in perf for k in ("1M", "3M", "6M", "1Y")):
             try:
                 kp = fetch_kwayisi_perf(t)
                 for k, v in kp.items():
@@ -191,6 +196,9 @@ def build_performance(watch, prices, use_network=True, log=print):
                 if kp:
                     sources.append("afx.kwayisi.org")
                 time.sleep(0.5)
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+                log(f"afx.kwayisi.org unreachable ({type(e).__name__}); skipping it for this run")
+                kwayisi_ok = False
             except Exception as e:  # noqa: BLE001
                 log(f"kwayisi performance failed for {t}: {e}")
         if "3Y" not in perf and anchors.get(t) and not anchors[t]["close"] and anchors[t]["note"]:

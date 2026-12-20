@@ -421,6 +421,7 @@ def build(by_sector, news_map, meta, divs=None, div_news=None, perf=None):
 <body><main>
 <h1>NGX Watchlist</h1>
 <div class="muted small">Updated {esc(meta['updated'])} · Prices: {esc(meta['source'])} ({esc(meta['trade_date'])})</div>
+{'<div class="summary" style="margin-top:8px"><b>Price sources could not be reached on this run.</b> Prices below may be missing; the next run will try again.</div>' if meta['source'] == 'unavailable' else ''}
 <div class="summary" style="margin-top:10px">
 <b>Big drops today:</b> {esc(drop_txt)}<br>
 <span class="muted small">P/E = share price ÷ latest earnings per share (trailing 12 months where available).
@@ -486,6 +487,13 @@ def main():
         added = append_history(prices, trade_date, tickers)
         print(f"Logged {added} closing prices to data/price_history.csv")
         perf = build_performance(watch, prices)
+        try:  # keep the last good figures for stocks a source couldn't supply today
+            old = json.loads(PERF_STATE.read_text()).get("performance", {})
+            for t, v in old.items():
+                if not any(perf.get(t, {}).get(k) is not None for k in ["1M", "3M", "6M", "1Y"]) and v:
+                    perf[t] = {**v, "note": ((v.get("note") or "") + " (last available figures)").strip()}
+        except (FileNotFoundError, json.JSONDecodeError):
+            pass
         PERF_STATE.write_text(json.dumps({"updated": TODAY.isoformat(), "performance": perf},
                                          indent=1, sort_keys=True, default=str) + "\n")
     OUT.write_text(build(by_sector, news_map, meta, divs, div_news, perf), encoding="utf-8")

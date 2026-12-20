@@ -12,7 +12,7 @@ import requests
 from bs4 import BeautifulSoup
 
 UA = {"User-Agent": "ngx-watchlist/1.0 (personal price alert script)"}
-TIMEOUT = 30
+TIMEOUT = 20
 
 
 def _num(text):
@@ -87,6 +87,37 @@ def fetch_kwayisi():
     return out, asof
 
 
+# ---------------------------------------------------------------- NGX official (EOD)
+NGX_URL = ("https://doclib.ngxgroup.com/REST/api/statistics/equities/"
+           "?market=&sector=&orderby=&pageSize=300&pageNo=0")
+
+
+def parse_ngx_json(rows):
+    """Parse the NGX official equities price list. Returns ({ticker: quote}, trading_date_iso)."""
+    out, asof = {}, None
+    for r in rows or []:
+        ticker = str(r.get("Symbol") or "").strip().upper()
+        close = r.get("ClosePrice")
+        prev = r.get("PrevClosingPrice")
+        if not ticker or close is None:
+            continue
+        close = float(close)
+        prev = float(prev) if prev not in (None, 0) else None
+        pct = (close / prev - 1) * 100 if prev else None
+        change = (close - prev) if prev else None
+        out[ticker] = {"price": close, "change": change, "pct": pct, "source": "NGX official (end of day)"}
+        if r.get("TradeDate"):
+            d = str(r["TradeDate"])[:10]
+            asof = max(asof, d) if asof else d
+    return out, asof
+
+
+def fetch_ngx_official():
+    r = requests.get(NGX_URL, headers={**UA, "Accept": "application/json"}, timeout=TIMEOUT)
+    r.raise_for_status()
+    return parse_ngx_json(r.json())
+
+
 # ---------------------------------------------------------------- NGN Market (live)
 def _find_company_list(obj):
     """Find the first list of dicts that have a 'symbol' key, wherever it sits in the JSON."""
@@ -140,18 +171,32 @@ def fetch_ngnmarket(api_key):
 def fetch_prices(prefer_live=True):
     """Return ({ticker: quote}, source_used, trading_date_iso).
 
-    Uses the live API if NGNMARKET_API_KEY is set, otherwise end-of-day prices."""
+    Tries, in order: NGN Market live API (only if NGNMARKET_API_KEY is set and prefer_live),
+    the NGX official end-of-day price list, then afx.kwayisi.org. Never raises: if every source
+    fails it returns ({}, "unavailable", today)."""
     key = os.environ.get("NGNMARKET_API_KEY", "").strip()
     if prefer_live and key:
         try:
             data = fetch_ngnmarket(key)
             if data:
                 return data, "NGN Market (live)", date.today().isoformat()
-            print("NGN Market returned no companies; falling back to end-of-day prices.")
+            print("NGN Market returned no companies; trying end-of-day prices.")
         except Exception as e:  # noqa: BLE001
-            print(f"NGN Market failed ({e}); falling back to end-of-day prices.")
-    data, asof = fetch_kwayisi()
-    return data, "kwayisi (end of day)", asof or date.today().isoformat()
+            print(f"NGN Market failed ({e}); trying end-of-day prices.")
+    try:
+        data, asof = fetch_ngx_official()
+        if data:
+            return data, "NGX official (end of day)", asof or date.today().isoformat()
+        print("NGX price list was empty; trying afx.kwayisi.org.")
+    except Exception as e:  # noqa: BLE001
+        print(f"NGX price list failed ({type(e).__name__}: {e}); trying afx.kwayisi.org.")
+    try:
+        data, asof = fetch_kwayisi()
+        if data:
+            return data, "afx.kwayisi.org (end of day)", asof or date.today().isoformat()
+    except Exception as e:  # noqa: BLE001
+        print(f"afx.kwayisi.org failed ({type(e).__name__}: {e}).")
+    return {}, "unavailable", date.today().isoformat()
 
 
 def usd_ngn_rate(fallback):
