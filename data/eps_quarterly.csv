@@ -105,3 +105,7 @@ WEMABANK,9M 2026,2026-09-30,5.48,5.54,NGN,yes,Bank reports annualised 9M EPS (N7
 ZENITHBANK,Q1 2026,2026-03-31,7.64,7.59,NGN,yes,
 ZENITHBANK,H1 2026,2026-06-30,10.47,12.95,NGN,yes,
 ZENITHBANK,9M 2026,2026-09-30,16.41,18.6,NGN,yes,
+VITAFOAM,Q1 FY2026 (Oct-Dec 2025),2025-12-31,2.6,1.73,NGN,no,Financial year ends September; EPS adjusted for the 1-for-5 bonus issue in 2026
+VITAFOAM,H1 FY2026 (to Mar 2026),2026-03-31,5.92,4.18,NGN,no,Financial year ends September; EPS adjusted for the 1-for-5 bonus issue in 2026
+VITAFOAM,9M FY2026 (to Jun 2026),2026-06-30,8.36,5.81,NGN,no,Financial year ends September; EPS adjusted for the 1-for-5 bonus issue in 2026
+VITAFOAM,FY2026 (to Sep 2026),2026-09-30,13.28,9.0,NGN,no,Financial year ends September; EPS adjusted for the 1-for-5 bonus issue in 2026

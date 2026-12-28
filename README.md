@@ -8,7 +8,8 @@ Free, automatic tracking of 38 leading Nigerian Exchange stocks across 7 sectors
   a bar chart of share-price change over 1 month, 3 months, 6 months, 1 year and 3 years, the 52-week
   change (and 52-week high/low range when price history is available),
   P/E compared with the sector median, dividends (amount, qualification date, register closure, payment date,
-  12-month yield) and recent news. Headlines that may move the price are marked ●.
+  12-month yield, and the share price on the last trading day before the latest dividend's qualification date,
+  with the change since) and recent news. Headlines that may move the price are marked ●.
 - **Dividend alerts**, checked every hour, every day:
   - **CONFIRMED**: news reports that a company has declared or proposed a dividend (or an NGX filing link).
   - **SPECULATIVE**: analyst talk, "expected/could/plans to" stories and anything from X. Treat as rumour.
@@ -69,6 +70,8 @@ Tapping an alert on your phone opens it.
 
 - **Alert level**: `DROP_THRESHOLD_PCT` in `config.py` (default `-5.0`).
 - **Add or remove stocks**: edit `data/watchlist.csv` (ticker, name, sector, news search terms separated by `|`).
+- **Pre-dividend price**: looked up automatically from the NGX's daily price list PDF once a dividend's
+  qualification date has passed, and saved in `data/dividend_prices.csv`.
 - **Dividends**: when a dividend is confirmed, add a row to `data/dividends.csv` (type, amount, qualification
   date, register closure date, payment date). The report and the qualification reminders read from this file.
   For some interim rows the type was inferred from the payment timing, and where the register closure date

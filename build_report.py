@@ -15,6 +15,7 @@ from pathlib import Path
 import config
 from ngx.data import load_dividends, load_eps, load_quarterly, load_watchlist
 from ngx.news import company_news
+from ngx import dividend_prices
 from ngx.performance import append_history, build_performance
 from ngx.prices import fetch_prices, usd_ngn_rate
 
@@ -25,6 +26,7 @@ DIV_STATE = ROOT / "state" / "dividend_state.json"
 PERF_STATE = ROOT / "state" / "performance.json"
 TODAY = date.today()
 FX_FOR_CARDS = config.FALLBACK_USD_NGN  # replaced with the live rate in main()
+PRE_DIV = {}  # {(ticker, qualification_date): {...}} filled in main()
 
 SECTOR_ORDER = ["Financial Services", "Oil & Gas", "ICT & Telecoms", "Industrial Goods",
                 "Consumer Goods", "Utilities & Power", "Agriculture"]
@@ -254,7 +256,31 @@ def dividend_stats(rows, price):
     return total, yld
 
 
-def dividend_block(rows, price, news_items):
+def pre_dividend_line(rows, price, pre):
+    """Price on the last trading day before the latest dividend's qualification date, and change since."""
+    if not pre:
+        return ""
+    latest = next((d for d in rows if d["amount"] and d["qualification_date"]
+                   and d["qualification_date"] <= TODAY.isoformat()), None)
+    if not latest:
+        return ""
+    hit = pre.get((latest["ticker"], latest["qualification_date"]))
+    if not hit:
+        return ""
+    before = hit["close"]
+    pday = datetime.strptime(hit["price_date"], "%Y-%m-%d").strftime("%a %d %b %Y")
+    share = latest["amount"] / before * 100 if before else None
+    since = ""
+    if price and before:
+        ch = (price / before - 1) * 100
+        cls = "up" if ch >= 0 else "down"
+        since = f' · now N{fmt(price)} (<span class="{cls}">{ch:+.1f}%</span>)'
+    return (f'<div class="small prediv"><b>Price before last dividend:</b> N{fmt(before)} on {pday} '
+            f'<span class="muted">(last trading day before qualification)</span>'
+            f'{f" · dividend was {share:.1f}% of that price" if share else ""}{since}</div>')
+
+
+def dividend_block(rows, price, news_items, pre=None):
     total, yld = dividend_stats(rows, price)
     head = (f'<div class="divhead"><b>Dividends</b> <span class="muted small">last 12 months: '
             f'{"N" + format(total, ",.2f") if total else "none paid"}'
@@ -279,7 +305,7 @@ def dividend_block(rows, price, news_items):
                        f'<a href="{esc(n["link"])}" target="_blank" rel="noopener">{esc(n["title"][:160])}</a> '
                        f'<span class="muted">{esc(n.get("source") or "")}</span></li>')
         tags = f'<ul class="news divnews">{"".join(lis)}</ul>'
-    return f'<div class="divbox">{head}{body}{tags}</div>'
+    return f'<div class="divbox">{head}{pre_dividend_line(rows, price, pre)}{body}{tags}</div>'
 
 
 def card(r, news, divs=None, div_news=None, perf=None):
@@ -320,7 +346,7 @@ def card(r, news, divs=None, div_news=None, perf=None):
   {usd_note}
   {perf_block(perf or {}, r['price'])}
   {quarterly_block(r.get('quarterly') or [], FX_FOR_CARDS)}
-  {dividend_block(divs or [], r['price'], div_news or [])}
+  {dividend_block(divs or [], r['price'], div_news or [], PRE_DIV)}
   {news_html}
 </article>"""
 
@@ -367,6 +393,7 @@ footer{font-size:12px;color:var(--ink2);margin:24px 0}
 .rbar i{position:absolute;top:-3px;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:var(--ink)}
 .divbox{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .divs{margin:6px 0 0;padding-left:18px;font-size:14px}.divs li{margin:4px 0}
+.prediv{margin:6px 0 2px}
 .pill.upcoming{border-color:var(--pos);color:var(--pos)}
 .tag{font-size:10px;font-weight:600;padding:1px 6px;border-radius:8px;border:1px solid var(--line);letter-spacing:.3px}
 .tag.confirmed{color:var(--good);border-color:var(--good)}
@@ -452,6 +479,15 @@ def main():
     FX_FOR_CARDS = fx
     by_sector = analyse(watch, prices, eps, fx, load_quarterly())
     divs = load_dividends()
+    global PRE_DIV
+    if "--prices-json" in sys.argv or "--no-perf" in sys.argv:
+        PRE_DIV = dividend_prices.load()
+    else:
+        try:
+            PRE_DIV = dividend_prices.update(divs)
+        except Exception as e:  # noqa: BLE001
+            print(f"Pre-dividend price lookup failed: {e}")
+            PRE_DIV = dividend_prices.load()
     div_news = {}
     try:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
